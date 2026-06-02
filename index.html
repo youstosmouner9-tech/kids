@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Share Location</title>
+</head>
+<body>
+    <h2>Click to share your location</h2>
+    <button onclick="getLocation()">Share Location</button>
+
+    <script>
+    function getLocation() {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                fetch("YOUR_SERVER_URL", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        latitude: lat,
+                        longitude: lon
+                    })
+                });
+
+                alert("Location shared successfully");
+            },
+            function(error) {
+                alert("Location access denied");
+            }
+        );
+    }
+    </script>
+</body>
+</html>
